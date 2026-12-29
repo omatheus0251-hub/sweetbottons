@@ -236,6 +236,7 @@
       ${p.tag ? `<span class="tag ${p.hot ? 'tag--hot' : ''}">${p.tag}</span>` : ''}
       <div class="product-card__art">
         <span class="pin pin--${p.tone} product-card__pin" data-pin="${p.id}" aria-hidden="true"></span>
+        <a class="product-card__3d" href="visualizador.html?id=${p.id}" aria-label="Ver ${p.name} em 3D">Ver em 3D</a>
       </div>
       <div class="product-card__body">
         <div class="product-card__meta"><span>${p.catLabel}</span><span>44 mm</span></div>
@@ -316,6 +317,13 @@
 
     renderProducts(false);
   }
+
+  // Botões [data-add] fora da grade (ex.: visualizador 3D) usam a mesma sacola
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-add]');
+    if (!btn || btn.closest('#productGrid')) return;
+    addToCart(btn.dataset.add, 1);
+  });
 
   /* ---------- Estúdio de criação ---------- */
   const form = $('#configForm');
@@ -657,21 +665,31 @@
     if (!ctx) return;
 
     const COLORS = ['#EE4E86', '#C9B5FF', '#FFD35A', '#8FDDBD', '#8FC9F5', '#C92C66'];
-    const SHAPES = ['heart', 'heart', 'star', 'sparkle', 'dot', 'ring'];
+    const SHAPES = ['heart', 'heart', 'star', 'sparkle', 'dot', 'ring', 'confetti'];
     const rand = (a, b) => a + Math.random() * (b - a);
     const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
     let W = window.innerWidth, H = window.innerHeight, dpr = 1, last = performance.now();
     const particles = [];
     const bursts = [];
+    const trail = [];
+    const rings = [];
     const pointer = { x: -9999, y: -9999, active: false };
+    const parallax = { x: 0, y: 0 };
+    let lastTrail = null;
+    let scrollBoost = 0;
+    let lastScrollY = window.scrollY;
 
-    const makeParticle = () => ({
-      x: rand(0, W), y: rand(0, H), vx: rand(-0.22, 0.22), vy: rand(-0.34, -0.06),
-      size: rand(6, 15), rot: rand(0, Math.PI * 2), vr: rand(-0.01, 0.01),
-      shape: pick(SHAPES), color: pick(COLORS), alpha: rand(0.18, 0.42),
-      phase: rand(0, Math.PI * 2), sway: rand(0.006, 0.014),
-    });
+    const makeParticle = () => {
+      const depth = rand(0.35, 1); // longe: menor, lento e apagado; perto: maior e vivo
+      return {
+        x: rand(0, W), y: rand(0, H),
+        vx: rand(-0.22, 0.22) * depth, vy: rand(-0.34, -0.06) * depth,
+        size: rand(5, 11) + depth * 7, rot: rand(0, Math.PI * 2), vr: rand(-0.01, 0.01) * depth,
+        shape: pick(SHAPES), color: pick(COLORS), alpha: (0.14 + depth * 0.3),
+        phase: rand(0, Math.PI * 2), sway: rand(0.006, 0.014), depth,
+      };
+    };
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -694,6 +712,19 @@
         });
       }
       if (bursts.length > 180) bursts.splice(0, bursts.length - 180);
+    };
+
+    const spawnRing = (x, y, big = false) => {
+      rings.push({ x, y, r: 6, vr: big ? 3.4 : 2.1, life: 0, max: big ? 44 : 30, color: pick(COLORS), big });
+      if (rings.length > 24) rings.splice(0, rings.length - 24);
+    };
+
+    const spawnTrail = (x, y) => {
+      trail.push({
+        x: x + rand(-7, 7), y: y + rand(-7, 7), life: 0, max: rand(22, 42),
+        size: rand(3.5, 9), rot: rand(0, Math.PI * 2), color: pick(COLORS), phase: rand(0, Math.PI * 2),
+      });
+      if (trail.length > 110) trail.splice(0, trail.length - 110);
     };
 
     const heartPath = s => {
@@ -721,6 +752,7 @@
       else if (shape === 'star') { starPath(size, 5, 0.46); ctx.fill(); }
       else if (shape === 'sparkle') { starPath(size, 4, 0.3); ctx.fill(); }
       else if (shape === 'ring') { ctx.beginPath(); ctx.arc(0, 0, size * 0.68, 0, Math.PI * 2); ctx.stroke(); }
+      else if (shape === 'confetti') { ctx.fillRect(-size * 0.55, -size * 0.28, size * 1.1, size * 0.56); }
       else { ctx.beginPath(); ctx.arc(0, 0, size * 0.55, 0, Math.PI * 2); ctx.fill(); }
       ctx.globalAlpha = 1;
     };
@@ -730,28 +762,76 @@
       last = now;
       if (!document.hidden) {
         ctx.clearRect(0, 0, W, H);
+        // parallax suave: camadas distantes se movem menos que as próximas
+        const tx = pointer.active ? (pointer.x / Math.max(1, W) - 0.5) * -20 : 0;
+        const ty = pointer.active ? (pointer.y / Math.max(1, H) - 0.5) * -14 : 0;
+        parallax.x += (tx - parallax.x) * 0.045;
+        parallax.y += (ty - parallax.y) * 0.045;
+        scrollBoost *= 0.92;
+
+        // constelações: linhas tênues entre partículas próximas (e até o cursor)
+        ctx.lineWidth = 1;
+        for (let i = 0; i < particles.length; i++) {
+          const a = particles[i];
+          for (let j = i + 1; j < particles.length; j++) {
+            const b = particles[j];
+            const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy, R = 115;
+            if (d2 < R * R) {
+              ctx.globalAlpha = (1 - Math.sqrt(d2) / R) * 0.13;
+              ctx.strokeStyle = '#C92C66';
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+          if (pointer.active) {
+            const dx = a.x - pointer.x, dy = a.y - pointer.y, d2 = dx * dx + dy * dy, R = 150;
+            if (d2 < R * R) {
+              ctx.globalAlpha = (1 - Math.sqrt(d2) / R) * 0.3;
+              ctx.strokeStyle = a.color;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
+            }
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        // trilha de brilho deixada pelo cursor/dedo
+        for (let i = trail.length - 1; i >= 0; i--) {
+          const t = trail[i];
+          t.life += dt;
+          const k = t.life / t.max;
+          if (k >= 1) { trail.splice(i, 1); continue; }
+          const tw = 0.55 + 0.45 * Math.sin(t.phase + t.life * 0.35);
+          ctx.save();
+          ctx.translate(t.x + parallax.x * 0.5, t.y + parallax.y * 0.5);
+          ctx.rotate(t.rot);
+          drawShape('sparkle', t.size * (1 - k * 0.6) * tw, t.color, (1 - k) * 0.75 * tw);
+          ctx.restore();
+        }
+
         for (const p of particles) {
           p.phase += p.sway * dt;
           p.x += (p.vx + Math.sin(p.phase) * 0.18) * dt;
-          p.y += p.vy * dt;
+          p.y += (p.vy + scrollBoost * p.depth) * dt;
           p.rot += p.vr * dt;
+          let pulse = 1;
           if (pointer.active) {
             const dx = p.x - pointer.x, dy = p.y - pointer.y;
             const d2 = dx * dx + dy * dy, R = 120;
             if (d2 < R * R && d2 > 0.01) {
-              const d = Math.sqrt(d2), f = (1 - d / R) * 0.8;
+              const d = Math.sqrt(d2), f = (1 - d / R) * 0.8 * p.depth;
               p.x += ((dx / d) * 3.6 + (-dy / d) * 0.9) * f * dt;
               p.y += ((dy / d) * 3.6 + (dx / d) * 0.9) * f * dt;
+              pulse = 1 + (1 - d / R) * 0.55 * (0.6 + 0.4 * Math.sin(p.phase * 3));
             }
           }
+          p._pulse = pulse;
           const pad = p.size + 12;
           if (p.x < -pad) p.x = W + pad; else if (p.x > W + pad) p.x = -pad;
           if (p.y < -pad) { p.y = H + pad; p.x = rand(0, W); }
           else if (p.y > H + pad) p.y = -pad;
           ctx.save();
-          ctx.translate(p.x, p.y);
+          ctx.translate(p.x + parallax.x * p.depth, p.y + parallax.y * p.depth);
           ctx.rotate(p.rot);
-          drawShape(p.shape, p.size, p.color, p.alpha);
+          drawShape(p.shape, p.size * (p._pulse || 1), p.color, p.alpha);
           ctx.restore();
         }
         for (let i = bursts.length - 1; i >= 0; i--) {
@@ -768,19 +848,58 @@
           drawShape(b.shape, b.size * (1 - t * 0.3), b.color, b.alpha * (1 - t * t));
           ctx.restore();
         }
+        // anéis expansíveis dos cliques
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const r = rings[i];
+          r.life += dt;
+          r.r += r.vr * dt;
+          const t = r.life / r.max;
+          if (t >= 1) { rings.splice(i, 1); continue; }
+          ctx.globalAlpha = (1 - t) * 0.55;
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = (r.big ? 3 : 2) * (1 - t) + 0.6;
+          ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); ctx.stroke();
+          if (r.big) {
+            ctx.globalAlpha = (1 - t) * 0.3;
+            ctx.beginPath(); ctx.arc(r.x, r.y, r.r * 0.62, 0, Math.PI * 2); ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
+        }
       }
       requestAnimationFrame(step);
     };
 
     window.addEventListener('pointermove', e => {
-      if (e.pointerType === 'touch') return;
       pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+      // trilha de brilho (mouse sempre; dedo só enquanto arrasta na tela)
+      if (e.pointerType !== 'touch' || e.buttons > 0) {
+        if (!lastTrail || Math.hypot(e.clientX - lastTrail.x, e.clientY - lastTrail.y) > 16) {
+          spawnTrail(e.clientX, e.clientY);
+          lastTrail = { x: e.clientX, y: e.clientY };
+        }
+      }
     }, { passive: true });
     window.addEventListener('pointerdown', e => {
       pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+      const blocked = e.target.closest?.('.cart-drawer, input, textarea, select');
+      if (blocked) return;
+      spawnRing(e.clientX, e.clientY);
+      spawnBurst(e.clientX, e.clientY, 4);
+    }, { passive: true });
+    document.addEventListener('dblclick', e => {
+      if (e.target.closest?.('.cart-drawer, input, textarea, select')) return;
+      spawnRing(e.clientX, e.clientY, true);
+      spawnBurst(e.clientX, e.clientY, 22);
+    });
+    window.addEventListener('scroll', () => {
+      const dy = window.scrollY - lastScrollY;
+      lastScrollY = window.scrollY;
+      // rolar empurra as partículas na direção contrária, como vento
+      scrollBoost = Math.max(-2.4, Math.min(2.4, scrollBoost - dy * 0.012));
     }, { passive: true });
     window.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') pointer.active = false; }, { passive: true });
     document.addEventListener('pointerleave', () => { pointer.active = false; });
+    window.addEventListener('pointercancel', () => { pointer.active = false; lastTrail = null; }, { passive: true });
     window.addEventListener('blur', () => { pointer.active = false; });
 
     document.addEventListener('click', e => {
