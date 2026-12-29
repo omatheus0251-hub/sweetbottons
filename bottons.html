@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bottons | Sweet Bottons</title>
-  <meta name="description" content="Conheça os bottons da Sweet Bottons: gatinho de laço, morango feliz, planetinha, margarida e mais. Filtre por categoria e monte sua sacola.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>💗</text></svg>">
+  <title>Bottons prontos — Coleção Sweet Bottons</title>
+  <meta name="description" content="Bichinhos, doces, flores e universo: conheça a coleção de bottons ilustrados da Sweet Bottons. 44 mm, R$ 4 cada, pedido mínimo de 1 unidade e finalização pelo WhatsApp.">
+  <meta name="theme-color" content="#FFF4F7">
+  <meta property="og:title" content="Coleção Sweet Bottons — bottons ilustrados pra colecionar">
+  <meta property="og:description" content="Bichinhos, doces, flores e universo em bottons de 44 mm. Monte sua sacola e finalize pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Baloo+2:wght@700;800&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/pages.css?v=13">
 </head>
 <body>
   <canvas id="bgCanvas" aria-hidden="true"></canvas>
 
   <header class="site-header" id="siteHeader">
-    <div class="container nav">
+    <div class="wrap nav">
       <a href="index.html" class="logo" aria-label="Sweet Bottons — início">
-        
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <path d="M32 58C19 48 5 38 5 22 5 12 13 6 21.5 6c4.6 0 8.3 2 10.5 5.2C34.2 8 37.9 6 42.5 6 51 6 59 12 59 22c0 16-14 26-27 36z" fill="#FFE3EE" stroke="#F58CB4" stroke-width="4" stroke-linejoin="round"/>
           <circle cx="32" cy="34" r="14" fill="#F9A8C6"/>
@@ -46,13 +51,13 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="cart-btn" id="cartBtn" aria-label="Abrir sacola de compras">
+        <button class="cart-btn" id="cartBtn" type="button" aria-label="Abrir sacola de compras">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1.2 11.2a1.8 1.8 0 0 1-1.8 2H6.6a1.8 1.8 0 0 1-1.8-2L6 8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
           <span class="cart-label">Sacola</span>
           <span class="cart-count" id="cartCount" aria-live="polite">0</span>
         </button>
-        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#B9356D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
@@ -64,54 +69,84 @@
     <a href="personalize.html">Personalize</a>
     <a href="onde-usar.html">Onde usar</a>
     <a href="duvidas.html">Dúvidas</a>
+    <span class="mobile-nav__cta">feito à mão, com muito amor ♡</span>
   </nav>
 
-  <main class="page-main">
-
-    <section class="section catalog" id="bottons">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">✨ os queridinhos da casa</span>
-          <h2 class="bubble bubble--sm">Escolha o seu favorito</h2>
-          <p>Cada botton é montado com muito cuidado: acabamento brilhante, fundo de segurança e a sua arte favorita no centro.</p>
+  <main>
+    <!-- ============ CABEÇALHO DA PÁGINA ============ -->
+    <section class="page-hero" aria-labelledby="pageTitle">
+      <div class="wrap page-hero__grid">
+        <div>
+          <span class="kicker reveal">a coleção completa</span>
+          <h1 id="pageTitle" class="reveal" data-delay="1">Bottons pra <span>colecionar</span> (e apaixonar).</h1>
+          <p class="lead reveal" data-delay="2">Doze mimos ilustrados à mão, todos em <strong>44 mm</strong> e com acabamento brilhante. Dá pra levar um, três ou a prateleira inteira — o pedido mínimo do catálogo é só <strong>1 unidade</strong>.</p>
         </div>
-
-        <div class="filters" role="group" aria-label="Filtrar bottons por categoria">
-          <button class="filter-chip" data-filter="todos" aria-pressed="true">Todos</button>
-          <button class="filter-chip" data-filter="animais" aria-pressed="false">Animais</button>
-          <button class="filter-chip" data-filter="doces" aria-pressed="false">Doces</button>
-          <button class="filter-chip" data-filter="flores" aria-pressed="false">Flores</button>
-          <button class="filter-chip" data-filter="espaco" aria-pressed="false">Espaço</button>
+        <div class="page-hero__pins reveal" data-delay="2" aria-hidden="true">
+          <span class="pin pin--rose" data-pin="gatinho"></span>
+          <span class="pin pin--butter" data-pin="donut"></span>
+          <span class="pin pin--lilac" data-pin="estrelinha"></span>
+          <span class="page-hero__spark page-hero__spark--1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5c.9 5.4 4.1 8.6 9.5 9.5-5.4.9-8.6 4.1-9.5 9.5-.9-5.4-4.1-8.6-9.5-9.5C7.9 10.1 11.1 6.9 12 1.5z"/></svg></span>
+          <span class="page-hero__spark page-hero__spark--2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5c.9 5.4 4.1 8.6 9.5 9.5-5.4.9-8.6 4.1-9.5 9.5-.9-5.4-4.1-8.6-9.5-9.5C7.9 10.1 11.1 6.9 12 1.5z"/></svg></span>
+          <span class="hand page-hero__note" style="color:var(--rose-deep)">escolha os seus favoritos ♡</span>
         </div>
-
-        <div class="product-grid" id="productGrid" aria-live="polite"></div>
       </div>
     </section>
 
+    <!-- ============ CATÁLOGO ============ -->
+    <section class="section catalog" aria-labelledby="catalogTitle">
+      <div class="wrap">
+        <h2 id="catalogTitle" class="sr-only">Catálogo de bottons</h2>
+
+        <div class="catalog__bar">
+          <div class="filters" role="group" aria-label="Filtrar bottons por categoria">
+            <button class="filter-chip" type="button" data-filter="todos" aria-pressed="true">Todos <span class="count">12</span></button>
+            <button class="filter-chip" type="button" data-filter="animais" aria-pressed="false">Bichinhos <span class="count">3</span></button>
+            <button class="filter-chip" type="button" data-filter="doces" aria-pressed="false">Doces <span class="count">3</span></button>
+            <button class="filter-chip" type="button" data-filter="flores" aria-pressed="false">Flores <span class="count">3</span></button>
+            <button class="filter-chip" type="button" data-filter="espaco" aria-pressed="false">Universo <span class="count">3</span></button>
+          </div>
+          <p class="catalog__count" id="catalogCount" aria-live="polite"><b>12</b> bottons pra escolher</p>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+
+        <div class="catalog__note reveal">
+          <div>
+            <h3>Não achou o seu?</h3>
+            <p>Qualquer arte vira botton: uma foto do seu pet, o logo da sua marca, um desenho seu ou uma frase que só existe na sua cabeça. A gente cuida do resto.</p>
+          </div>
+          <a href="personalize.html" class="btn btn--rose">Quero um personalizado <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
     <section class="cta-final" aria-labelledby="ctaTitle">
-      <div class="container">
-        <div class="cta-bubble reveal">
-          <span class="burst" aria-hidden="true"><svg viewBox="0 0 40 40" fill="#F58CB4"><path d="M20 2l3.5 10.5L34 9l-6 9 10 4-11 2 3 11-10-7-8 9 1-12L1 21l11-5L8 5l10 5z"/></svg></span>
-          <h2 class="bubble bubble--cta" id="ctaTitle">Peça o seu!</h2>
-          <p>Tem uma ideia fofa na cabeça? Conta pra gente que a gente transforma em botton. 💗</p>
-          <a href="#" class="btn btn--ghost js-wa" data-text="Oi! Quero fazer um botton personalizado com a Sweet Bottons 💗">
-            Chamar no WhatsApp
-          </a>
-          <span class="cursor-arrow" aria-hidden="true">
-            <svg viewBox="0 0 48 48"><path d="M8 6l28 13-12 4-5 13z" fill="#fff" stroke="#F58CB4" stroke-width="3.5" stroke-linejoin="round"/></svg>
-          </span>
+      <div class="wrap">
+        <div class="cta-final__inner reveal">
+          <span class="cta-final__art" aria-hidden="true"><span class="pin pin--lilac pin--xl" data-pin="planeta"></span></span>
+          <div>
+            <span class="kicker kicker--white">ficou na dúvida?</span>
+            <h2 id="ctaTitle" style="margin-top:14px">A gente <span>ajuda!</span></h2>
+            <p>Quer montar um kit, tem dúvida sobre quantidade ou quer ver a arte antes de fechar? Chama no WhatsApp que a gente responde com todo o carinho.</p>
+          </div>
+          <div class="cta-final__actions">
+            <a href="#" class="btn btn--wa btn--lg js-wa" data-text="Oi! Vi a coleção de bottons no site e quero montar o meu kit 💗">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.5.6-1.4.1-.2 0-.4 0-.5l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.5 4c1.7.6 2.4.7 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>
+              Chamar no WhatsApp
+            </a>
+            <a href="duvidas.html" class="link-arrow" style="color:var(--butter)">ver as dúvidas frequentes</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-
   <footer class="site-footer">
-    <div class="container">
+    <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="index.html" class="logo" aria-label="Sweet Bottons — início">
-            
             <svg viewBox="0 0 64 64" aria-hidden="true">
               <path d="M32 58C19 48 5 38 5 22 5 12 13 6 21.5 6c4.6 0 8.3 2 10.5 5.2C34.2 8 37.9 6 42.5 6 51 6 59 12 59 22c0 16-14 26-27 36z" fill="#FFE3EE" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
               <circle cx="32" cy="34" r="14" fill="#FFB8D4"/>
@@ -130,61 +165,73 @@
             </span>
           </a>
           <p>Bottons personalizados feitos com carinho para deixar o seu dia (e as suas coisas) mais fofos.</p>
+          <span class="footer-stamp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21S3 14.6 3 8.8C3 5.6 5.4 3 8.5 3c1.9 0 3.2 1 3.5 2 .3-1 1.6-2 3.5-2C18.6 3 21 5.6 21 8.8 21 14.6 12 21 12 21z"/></svg>
+            feito à mão, com amor
+          </span>
         </div>
         <div class="footer-col">
           <h3>Explorar</h3>
-          <a href="index.html">Início</a>
-          <a href="bottons.html">Bottons</a>
-          <a href="personalize.html">Personalize</a>
-          <a href="onde-usar.html">Onde usar</a>
-          <a href="duvidas.html">Dúvidas</a>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="bottons.html">Bottons</a></li>
+            <li><a href="personalize.html">Personalize</a></li>
+            <li><a href="onde-usar.html">Onde usar</a></li>
+            <li><a href="duvidas.html">Dúvidas</a></li>
+          </ul>
         </div>
         <div class="footer-col">
           <h3>Fale com a gente</h3>
-          <a href="#" class="js-wa" data-text="Oi! Vim pelo site da Sweet Bottons e quero saber mais 💗">WhatsApp</a>
-          <a href="#" class="js-wa" data-text="Oi! Quero tirar uma dúvida sobre os bottons da Sweet Bottons 💗">Tirar dúvida</a>
-          <a href="personalize.html">Fazer um pedido</a>
+          <ul>
+            <li><a href="#" class="js-wa" data-text="Oi! Vim pelo site da Sweet Bottons e quero saber mais 💗">WhatsApp</a></li>
+            <li><a href="#" class="js-wa" data-text="Oi! Quero tirar uma dúvida sobre os bottons da Sweet Bottons 💗">Tirar dúvida</a></li>
+            <li><a href="personalize.html">Fazer um pedido</a></li>
+          </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> Sweet Bottons. Todos os direitos reservados.</span>
-        <span>Feito com 💗 e muito glitter</span>
+        <span class="hand">feito com amor e muito glitter ♡</span>
       </div>
     </div>
   </footer>
 
-  <!-- ============ FLOATING WHATSAPP ============ -->
   <a href="#" class="wa-float js-wa" data-text="Oi! Quero fazer um botton personalizado com a Sweet Bottons 💗" aria-label="Falar com a Sweet Bottons no WhatsApp">
-    <span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.5.6-1.4.1-.2 0-.4 0-.5l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.5 4c1.7.6 2.4.7 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg></span>
-    <span>Fale com a gente</span>
+    <span class="wa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.5.6-1.4.1-.2 0-.4 0-.5l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.5 4c1.7.6 2.4.7 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg></span>
+    <span class="wa-float__label">Fale com a gente</span>
   </a>
 
-  <!-- ============ CART DRAWER ============ -->
   <div class="overlay" id="overlay"></div>
   <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
     <div class="cart-head">
       <h2 id="cartTitle">Sua sacola <span id="cartTitleCount">0</span></h2>
-      <button class="icon-btn" id="closeCart" aria-label="Fechar sacola">
+      <button class="icon-btn" id="closeCart" type="button" aria-label="Fechar sacola">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
       </button>
     </div>
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-foot">
       <div class="cart-total-row">
-        <span>Total</span>
+        <span>Total dos bottons</span>
         <strong id="cartTotal">R$ 0,00</strong>
       </div>
-      <p class="cart-note">O pedido é finalizado pelo WhatsApp — a gente confirma a arte e o frete com você 💗</p>
-      <button class="btn btn--primary" id="checkoutBtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.5.6-1.4.1-.2 0-.4 0-.5l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.5 4c1.7.6 2.4.7 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg> Finalizar no WhatsApp</button>
+      <p class="cart-note">O pedido é finalizado pelo WhatsApp: a gente confirma a arte, o frete e o pagamento (Pix ou link) com você 💗</p>
+      <div class="cart-foot__actions">
+        <button class="btn btn--wa btn--lg btn--block" id="checkoutBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.5.6-1.4.1-.2 0-.4 0-.5l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.5 4c1.7.6 2.4.7 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>
+          Finalizar no WhatsApp
+        </button>
+        <button class="clear-cart" id="clearCart" type="button">Esvaziar sacola</button>
+      </div>
     </div>
   </aside>
 
-  <!-- ============ TOAST ============ -->
   <div class="toast" id="toast" role="status" aria-live="polite">
-    <span class="toast-emoji" id="toastEmoji">💗</span>
+    <span class="toast__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 6.5"/></svg></span>
     <span id="toastText">Adicionado à sacola!</span>
   </div>
 
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>
